@@ -32,7 +32,7 @@ def run_tests(datafilename):
 
 if __name__ == '__main__':
     if len(sys.argv) != 2:
-        print('Test runner for builder. Do not run on your own, mmm\'kay?')
+        print('Test runner for Builder. Do not run on your own, mmm\'kay?')
         print('%s [data file]' % sys.argv[0])
     datafile = sys.argv[1]
     run_tests(datafile)
