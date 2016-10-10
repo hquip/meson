@@ -15,11 +15,14 @@
 # limitations under the License.
 
 from mesonbuild import mesonmain
-import sys, os, os.path
+import sys, os
 
-launcher = sys.argv[0]
-# resolve the command path if not launched from $PATH
-if os.path.split(launcher)[0]:
-    launcher = os.path.realpath(launcher)
+def main():
+    launcher = sys.argv[0]
+    # resolve the command path if not launched from $PATH
+    if os.path.split(launcher)[0]:
+        launcher = os.path.realpath(launcher)
+    return mesonmain.run(launcher, sys.argv[1:])
 
-sys.exit(mesonmain.run(launcher, sys.argv[1:]))
+if __name__ == '__main__':
+    sys.exit(main())
