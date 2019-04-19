@@ -11,6 +11,9 @@ set(CONFIG_OPT 42)
 configure_file("config.h.in" "${CMAKE_CURRENT_BINARY_DIR}/config.h" @ONLY)
 
 add_library(cmModLib SHARED lib/cmMod.cpp)
+include(GenerateExportHeader)
+generate_export_header(cmModLib)
+
 add_executable(testEXE main.cpp)
 
 target_link_libraries(cmModLib ZLIB::ZLIB)
