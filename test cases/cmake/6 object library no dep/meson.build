@@ -1,10 +1,5 @@
 project('cmake_object_lib_test', 'cpp')
 
-cpp = meson.get_compiler('cpp')
-if build_machine.system() == 'windows' and cpp.get_id() != 'gcc'
-  error('MESON_SKIP_TEST: Windows link.exe is not supported because of symbol export problems')
-endif
-
 cm = import('cmake')
 
 sub_pro = cm.subproject('cmObjLib')
